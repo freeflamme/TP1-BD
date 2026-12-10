@@ -94,8 +94,8 @@ CREATE TABLE manche (
     CONSTRAINT fk_manche_equipe_gagnante FOREIGN KEY (id_equipe_gagnante) REFERENCES equipe (id_equipe) ON DELETE RESTRICT,
     CONSTRAINT uq_manche_numero_par_match UNIQUE (id_match, numero_manche),
     CONSTRAINT chk_manche_numero CHECK (numero_manche >= 1),
-    CONSTRAINT chk_manche_condition CHECK (condition_victoire IN ('Elimination', 'Detonation du Spike', 'Désamorcage', 'Temps ecoulé'),
-    CONSTRAINT chk_manche_cote CHECK (cote_attaquant IN ('Attaque', 'Défense')
+    CONSTRAINT chk_manche_condition CHECK (condition_victoire IN ('Elimination', 'Detonation du Spike', 'Désamorcage', 'Temps ecoulé')),
+    CONSTRAINT chk_manche_cote CHECK (cote_attaquant IN ('Attaque', 'Défense'))
 );
 
 CREATE TABLE membre_equipe (
