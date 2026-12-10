@@ -42,7 +42,7 @@ CREATE TABLE joueur (
     date_inscription DATE NOT NULL DEFAULT CURRENT_DATE,
     rang_actuel VARCHAR(30) NOT NULL,
     CONSTRAINT uq_joueur_riot_id UNIQUE (pseudo, tag),
-    CONSTRAINT chk_joueur_region CHECK ( region IN (`NA`, `EU`, `AP`, `KR`, `BR`, `LATAM`))
+    CONSTRAINT chk_joueur_region CHECK ( region IN ('NA', 'EU', 'AP', 'KR', 'BR', 'LATAM'))
 );
 
 CREATE TABLE agent (
@@ -50,7 +50,7 @@ CREATE TABLE agent (
     nom_agent VARCHAR(40) NOT NULL UNIQUE,
     role VARCHAR(20) NOT NULL,
     date_sortie DATE NOT NULL,
-    CONSTRAINT chk_agent_role CHECK ( role IN (`Duelliste`, `Controleur`, `Initiateur`, `Sentinelle`))
+    CONSTRAINT chk_agent_role CHECK ( role IN ('Duelliste', 'Controleur', 'Initiateur', 'Sentinelle'))
 );
 
 CREATE TABLE arme (
@@ -59,7 +59,7 @@ CREATE TABLE arme (
     categorie VARCHAR(25) NOT NULL,
     cout_credits INTEGER NOT NULL,
     degats_tete INTEGER NOT NULL,
-    CONSTRAINT chk_arme_categorie CHECK ( categorie IN (`arme de poing`, `Pistolet-mitrailleur`, `Fusil d'assaut`, `Fusil de precision`, `Mitrailleuse`, `Fusil a pompe`)),
+    CONSTRAINT chk_arme_categorie CHECK ( categorie IN ('arme_de_poing', 'Pistolet-mitrailleur', 'Fusil_assaut', 'Fusil_precision', 'Mitrailleuse', 'Fusil_a_pompe')),
     CONSTRAINT chk_arme_cout CHECK ( cout_credits >= 0 ),
     CONSTRAINT chk_arme_degats CHECK ( degats_tete >= 0 )
 );
@@ -79,7 +79,7 @@ CREATE TABLE match (
     CONSTRAINT fk_match_equipe_a FOREIGN KEY (id_equipe_a) REFERENCES equipe (id_equipe) ON DELETE RESTRICT,
     CONSTRAINT fk_match_equipe_b FOREIGN KEY (id_equipe_b) REFERENCES equipe (id_equipe) ON DELETE RESTRICT,
     CONSTRAINT chk_match_equipes_distinctes CHECK (id_equipe_a <> id_equipe_b),
-    CONSTRAINT chk_match_duree CHECK (duree_minutes > 0),
+    CONSTRAINT chk_match_duree CHECK (duree_minute > 0),
     CONSTRAINT chk_match_scores CHECK (score_equipe_a >= 0 AND score_equipe_b >= 0)
 );
 
@@ -94,8 +94,8 @@ CREATE TABLE manche (
     CONSTRAINT fk_manche_equipe_gagnante FOREIGN KEY (id_equipe_gagnante) REFERENCES equipe (id_equipe) ON DELETE RESTRICT,
     CONSTRAINT uq_manche_numero_par_match UNIQUE (id_match, numero_manche),
     CONSTRAINT chk_manche_numero CHECK (numero_manche >= 1),
-    CONSTRAINT chk_manche_condition CHECK (condition_victoire IN ('Elimination', 'Detonation du Spike', 'Désamorcage', 'Temps ecoulé')),
-    CONSTRAINT chk_manche_cote CHECK (cote_attaquant IN ('Attaque', 'Défense'))
+    CONSTRAINT chk_manche_condition CHECK (condition_victoire IN ('Elimination', 'Detonation du Spike', 'Désamorcage', 'Temps ecoulé'),
+    CONSTRAINT chk_manche_cote CHECK (cote_attaquant IN ('Attaque', 'Défense')
 );
 
 CREATE TABLE membre_equipe (
@@ -108,7 +108,7 @@ CREATE TABLE membre_equipe (
     CONSTRAINT fk_membre_joueur FOREIGN KEY (id_joueur) REFERENCES joueur (id_joueur) ON DELETE CASCADE,
     CONSTRAINT fk_membre_equipe FOREIGN KEY (id_equipe) REFERENCES equipe (id_equipe) ON DELETE CASCADE,
     CONSTRAINT chk_membre_dates CHECK ( date_sortie IS NULL OR date_sortie >= date_entree),
-    CONSTRAINT chk_membre_role CHECK (role_equipe IN (`Capitaine`, `Titulaire`, `Remplacant`, Coach))
+    CONSTRAINT chk_membre_role CHECK (role_equipe IN ('Capitaine', 'Titulaire', 'Remplacant','Coach'))
 );
 
 CREATE TABLE participation_match (
@@ -145,7 +145,7 @@ CREATE TABLE utilisation_arme (
 CREATE INDEX idx_match_carte ON match (id_carte);
 CREATE INDEX idx_match_tournoi ON match (id_tournoi);
 CREATE INDEX idx_match_equipe_a ON match (id_equipe_a);
-CREATE INDEX idx_match_equipe_b ON match (id_match_b);
+CREATE INDEX idx_match_equipe_b ON match (id_equipe_b);
 CREATE INDEX idx_manche_match ON manche (id_match);
 CREATE INDEX idx_manche_equipe_gagnante On manche (id_equipe_gagnante);
 CREATE INDEX idx_part_match ON participation_match (id_match);
