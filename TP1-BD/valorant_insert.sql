@@ -25,7 +25,7 @@ INSERT INTO tournoi (nom_tournoi, date_debut, date_fin, cashprize) VALUES
 ('VCT Kickoff 2026', '2026-02-15', '2026-03-02', 250000.00),
 ('Masters Madrid 2026', '2026-03-14', '2026-03-24', 500000.00),
 ('VCT Stage 1 2026', '2026-04-03', '2026-05-12', 200000.00),
-('Coupe Universitaire Québec', '2026-10-10', '2026-10-12', 5000.00),
+('VCT Stage 2 2026', '2026-10-10', '2026-10-12', 20000.00),
 ('Champions 2026', '2026-08-01', '2026-08-25', 2250000.00);
 
 INSERT INTO equipe(nom_equipe, tag_equipe, date_creation) VALUES
@@ -68,12 +68,12 @@ INSERT INTO arme (nom_arme, categorie, cout_credits, degats_tete) VALUES
 ('Judge', 'Fusil a pompe', 1850, 34);
 
 INSERT INTO match (id_carte, id_tournoi, id_equipe_a, id_equipe_b, date_match, duree_minute, score_equipe_a, score_equipe_b) VALUES
-(1,2,1,2,'2026-03-18 18:00:00', 48,13,10),
-(3,2,1,2, '2026-03-19 20:30:00', 54, 11,13),
-(6,4,2,1, '2026-10-11 14:00:00',41,13,8),
-(2,5,2,1,'2026-08-15 16:00:00',62,15,13),
-(5,NULL,2,1, '2026-11-05 21:15:00', 39,9,13),
-(1,1,1,2, '2026-02-22 19:00:00', 45,13,7);
+(1,2,4,6,'2026-03-18 18:00:00', 48,13,10),
+(3,2,4,6, '2026-03-19 20:30:00', 54, 11,13),
+(6,4,6,4, '2026-10-11 14:00:00',41,13,8),
+(2,5,6,4,'2026-08-15 16:00:00',62,15,13),
+(5,NULL,6,4, '2026-11-05 21:15:00', 39,9,13),
+(1,1,4,6, '2026-02-22 19:00:00', 45,13,7);
 
 INSERT INTO manche (id_match, id_equipe_gagnante, numero_manche, condition_victoire, cote_attaquant) VALUES
 (1, 1, 1, 'Elimination', 'Attaque'),
